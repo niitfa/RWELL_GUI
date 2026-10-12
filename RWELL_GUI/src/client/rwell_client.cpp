@@ -6,12 +6,16 @@ RWELLClient::RWELLClient(std::string ip, uint16_t port)
     : TCPClient(ip, port, kRxBufferSize, kTxBufferSize)
 {
     map = std::vector<ValueAddress>(RWELLValueCode::Size);
-    map[RWELLValueCode::Message_Num]   = {0, 4};
-    map[RWELLValueCode::ADC_DR]        = {4, 4};
-    map[RWELLValueCode::HV_Out]        = {8, 2};
-    map[RWELLValueCode::Pressure]      = {10, 4};
-    map[RWELLValueCode::Temperature]   = {14, 4};
-    map[RWELLValueCode::Band]          = {18, 1};
+    map[RWELLValueCode::Message_Num]        = {0, 4};
+    map[RWELLValueCode::ADC_DR]             = {4, 4};
+    map[RWELLValueCode::HV_Out]             = {8, 2};
+    map[RWELLValueCode::Pressure]           = {10, 4};
+    map[RWELLValueCode::Temperature]        = {14, 4};
+    map[RWELLValueCode::Band]               = {18, 1};
+    map[RWELLValueCode::Pressure_Raw]       = {19, 4};
+    map[RWELLValueCode::Temperature_Raw]    = {23, 4};
+    map[RWELLValueCode::Version_Major]      = {62, 4};
+    map[RWELLValueCode::Version_Minor]      = {63, 1};
 }
 
 RWELLClient::~RWELLClient()
@@ -79,6 +83,28 @@ int8_t RWELLClient::getBand()
     );
     return res; 
 
+}
+
+int RWELLClient::getRawPressure()
+{
+    int res = 0;
+    TCPClient::copyFromRx(
+        &res,
+        map[RWELLValueCode::Pressure_Raw].offset,
+        map[RWELLValueCode::Pressure_Raw].size
+    );
+    return res;
+}
+
+int RWELLClient::getRawTemperature()
+{
+    int res = 0;
+    TCPClient::copyFromRx(
+        &res,
+        map[RWELLValueCode::Temperature_Raw].offset,
+        map[RWELLValueCode::Temperature_Raw].size
+    );
+    return res;
 }
 void RWELLClient::setHV(uint16_t volt)
 {

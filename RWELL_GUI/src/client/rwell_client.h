@@ -28,6 +28,10 @@ enum RWELLValueCode
     Pressure,
     Temperature,
     Band,
+    Pressure_Raw,
+    Temperature_Raw,
+    Version_Major,
+    Version_Minor,
 	Size 
 };
 
@@ -54,6 +58,8 @@ public:
     int getPressure();
     int getTemperature();
     int8_t getBand();
+    int getRawPressure();
+    int getRawTemperature();
     void setHV(uint16_t volt);
     void setSensitivity(uint8_t sensitivity);
 private:

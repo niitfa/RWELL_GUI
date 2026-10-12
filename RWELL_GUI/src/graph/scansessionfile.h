@@ -26,6 +26,8 @@ class ScanSessionFile
     uint8_t     voltagePolarity         = 0;
     double      pressureAt              = 0;
     double      temperature             = 0;
+    int         pressureRaw             = 0;
+    int         temperatureRaw          = 0;
 
     QString filename = "rwell";
 public:
@@ -52,7 +54,8 @@ public:
     void setVoltagePolarity(uint8_t polarity);
     void setPressure(double pressureAt);
     void setTemperature(double temperature);
-
+    void setRawPressure(int pressureRaw);
+    void setRawTemperature(int temperatureRaw);
 private:
     QString getFolderPath();
     QString createCurrentTimeStr();

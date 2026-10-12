@@ -114,6 +114,16 @@ void ScanSessionFile::setTemperature(double temperature)
     this->temperature = temperature;
 }
 
+void ScanSessionFile::setRawPressure(int pressureRaw)
+{
+    this->pressureRaw = pressureRaw;
+}
+
+void ScanSessionFile::setRawTemperature(int temperatureRaw)
+{
+    this->temperatureRaw = temperatureRaw;
+}
+
 // private
 QString ScanSessionFile::getFolderPath()
 {
@@ -200,6 +210,8 @@ void ScanSessionFile::printValuesDescription(QFile *f)
             "Voltage (V)," <<
             "Pressure (at)," <<
             "Temperature (celc)," <<
+            "Raw pressure (count)," <<
+            "Raw temperature (count)," <<
             "Polarity," <<
             "Sensitivity" << endl;
 }
@@ -224,6 +236,8 @@ void ScanSessionFile::printReqularData(QFile *f)
               QString::number(voltage) << "," <<
               QString::number(pressureAt, 'f', 3) << "," <<
               QString::number(temperature, 'f', 2) << "," <<
+              QString::number(pressureRaw) << "," <<
+              QString::number(temperatureRaw) << "," <<
               (voltagePolarity ? "-" : "+") << "," <<
               senseStr << endl;
 }

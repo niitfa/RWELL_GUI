@@ -251,6 +251,8 @@ void ChamberWindow::updateWindowData()
         this->currPressure = client->getPressure();
         this->currTemperature = client->getTemperature();
         this->sensitivity = client->getBand();
+        this->currRawPressure = client->getRawPressure();
+        this->currRawTemperature = client->getRawTemperature();
 
         // noise update
         this->noiseUpdate(currDoseRate);
@@ -477,6 +479,8 @@ void ChamberWindow::logFileUpdate()
     session->setVoltage(this->currVoltage);
     session->setPressure(this->currPressure / 10000.);
     session->setTemperature(this->currTemperature / 100.);
+    session->setRawPressure(this->currRawPressure);
+    session->setRawTemperature(this->currRawTemperature );
     ui->widget_fileMenu->update(this->id);
 }
 

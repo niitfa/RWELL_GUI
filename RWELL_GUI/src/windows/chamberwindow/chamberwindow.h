@@ -116,6 +116,8 @@ private:
     int currVoltage = 0; // debug !!!! 50
     int currPressure = 0;
     int currTemperature = 0;
+    int currRawPressure = 0;
+    int currRawTemperature = 0;
     double currentActivity          = 0;
     double currentActivityWithNoise = 0;
 
